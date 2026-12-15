@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="DawaVaani">
+  <defs><clipPath id="cap"><rect x="10" y="22" width="34" height="20" rx="10"/></clipPath></defs>
+  <rect width="64" height="64" rx="16" fill="#0f4c45"/>
+  <g clip-path="url(#cap)">
+    <rect x="10" y="22" width="17" height="20" fill="#e9a23b"/>
+    <rect x="27" y="22" width="17" height="20" fill="#ffffff"/>
+  </g>
+  <path d="M49 25c2.6 2.4 2.6 11.6 0 14M54 21c4.6 4.4 4.6 17.6 0 22" stroke="#e9a23b" stroke-width="3" fill="none" stroke-linecap="round"/>
+</svg>
