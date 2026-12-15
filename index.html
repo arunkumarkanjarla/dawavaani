@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DawaVaani — From the doctor's word to the patient's voice</title>
+  <meta name="description" content="DawaVaani: an offline Prescription-to-Voice Loop. A verified doctor's confirmed prescription moves by encrypted, signed QR to a patient's budget phone, which speaks the schedule and checks medicine packaging with the camera. HealthTech.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ================= NAV ================= -->
+<header class="nav">
+  <div class="container">
+    <a class="brand" href="#top"><img src="assets/img/favicon.svg" alt="">DawaVaani</a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false" id="menuBtn">☰</button>
+    <ul id="navList">
+      <li><a href="#problem">Problem</a></li>
+      <li><a href="#loop">The loop</a></li>
+      <li><a href="#walkthrough">Try it</a></li>
+      <li><a href="#roles">Who uses it</a></li>
+      <li><a href="#safety">Safety</a></li>
+      <li><a href="#architecture">Architecture</a></li>
+      <li><a href="#deck">Deck</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+<!-- ================= HERO ================= -->
+<section class="hero" id="top">
+  <div class="container">
+    <div>
+      <div class="badges">
+        <span class="badge">Track: HealthTech</span>
+      </div>
+      <h1>DawaVaani</h1>
+      <p class="tagline">From the doctor's word to the patient's voice.</p>
+      <p class="lead">A verified doctor confirms a prescription on their phone. It travels <b>offline</b> to the patient's
+        ₹10–15k Android phone through an <b>encrypted, digitally signed QR code</b>. The phone then <b>speaks the schedule</b>
+        in Telugu, Hindi or English and <b>checks medicine packaging with the camera</b>. At the next visit the doctor sees
+        which doses were <b>recorded</b> as taken or missed.</p>
+      <div class="actions">
+        <a class="btn primary" href="#walkthrough">▶ Try the interactive walkthrough</a>
+        <a class="btn ghost" href="presentation/DawaVaani-Idea-Deck.pdf" target="_blank" rel="noopener">View idea deck (PDF) ↗</a>
+      </div>
+    </div>
+    <div class="loop-card" aria-label="The Prescription-to-Voice Loop in four steps">
+      <ol>
+        <li><div><strong>Doctor confirms</strong><span>Structured prescription; every field confirmed by a verified doctor.</span></div></li>
+        <li><div><strong>Secure offline handoff</strong><span>Encrypted + signed QR with ID, timestamp and version. No internet.</span></div></li>
+        <li><div><strong>Patient hears &amp; checks</strong><span>Spoken reminders; camera checks the strip against the saved record.</span></div></li>
+        <li><div><strong>Back to the doctor</strong><span>Adherence QR shows doses recorded as taken or missed.</span></div></li>
+      </ol>
+      <p class="loop-back">↺ the loop closes at the next visit</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROBLEM ================= -->
+<section class="section" id="problem">
+  <div class="container">
+    <span class="eyebrow">The problem</span>
+    <h2>The prescription is written once. The patient has to follow it alone, every day.</h2>
+    <p class="lead">Older patients often take several medicines. The prescription is in English, the strips look alike, the expiry
+      date is tiny — and many patients cannot read. The doctor only finds out what happened when the patient comes back unwell.</p>
+    <div class="grid g3" style="margin-top:28px">
+      <div class="card">
+        <div class="stat">Widespread</div>
+        <p>Polypharmacy is widely prevalent among older adults in India, and about 28% use potentially inappropriate medication.</p>
+        <p class="cite">Source: <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8173298/" target="_blank" rel="noopener">systematic review &amp; meta-analysis, 2021</a></p>
+      </div>
+      <div class="card">
+        <div class="stat">Complexity</div>
+        <p>Complex regimens and lack of understanding are recognised reasons why patients do not take medicines as prescribed.</p>
+        <p class="cite">Source: published adherence studies in Indian older adults</p>
+      </div>
+      <div class="card">
+        <div class="stat">₹10–15k</div>
+        <p>The phone most families actually own. Budget Android is the largest segment in India — so the patient app is designed for it, not for flagships.</p>
+        <p class="cite">Source: <a href="https://www.idc.com/" target="_blank" rel="noopener">IDC India smartphone tracker, 2026</a></p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:46px">Every piece exists. The loop does not.</h3>
+    <div class="table-wrap" style="margin-top:12px">
+      <table>
+        <thead><tr><th>Existing tool type</th><th>Doctor-confirmed prescription</th><th>Works for non-readers</th><th>Offline phone-to-phone</th><th>Checks the strip in hand</th><th>Adherence back to doctor</th></tr></thead>
+        <tbody>
+          <tr><td>Clinic EMR / AI scribe apps</td><td class="yes">Yes</td><td class="no">No</td><td class="no">No</td><td class="no">No</td><td class="part">Partly</td></tr>
+          <tr><td>Government teleconsultation</td><td class="yes">Yes</td><td class="part">Partly</td><td class="no">No</td><td class="no">No</td><td class="no">No</td></tr>
+          <tr><td>Pill reminder apps</td><td class="no">Typed by user</td><td class="no">No</td><td class="no">No</td><td class="no">No</td><td class="no">No</td></tr>
+          <tr><td>Read-aloud / vision assist apps</td><td class="no">No</td><td class="yes">Yes</td><td class="no">No</td><td class="part">Reads text only</td><td class="no">No</td></tr>
+          <tr class="hl"><td>DawaVaani</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Matches saved record</td><td class="yes">Yes (recorded)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin-top:8px">Comparison by tool category, based on public product descriptions. Not an exhaustive market study.</p>
+  </div>
+</section>
+
+<!-- ================= LOOP ================= -->
+<section class="section dark" id="loop">
+  <div class="container">
+    <span class="eyebrow">The solution</span>
+    <h2>The Prescription-to-Voice Loop</h2>
+    <p class="lead">Two Android apps from one codebase — a <b>clinic app</b> for verified doctors and a <b>patient app</b> for patients
+      and caregivers. Two phones, a camera and a QR code. No server is needed for the core loop.</p>
+    <div class="grid g4" style="margin-top:30px">
+      <div class="card"><div class="num">1</div><h3>Doctor confirms</h3>
+        <p>Structured fields: medicine, strength, morning / afternoon / night, tablets, before or after food, duration, dates, instructions.
+          Dictation only creates a <b>draft</b> — the doctor confirms every field.</p></div>
+      <div class="card"><div class="num">2</div><h3>Secure offline handoff</h3>
+        <p>The prescription is <b>encrypted</b> (privacy) and <b>digitally signed</b> (authenticity), with a unique ID, timestamp and version.
+          Shown as a QR, scanned by the patient's phone, verified offline.</p></div>
+      <div class="card"><div class="num">3</div><h3>Patient hears &amp; checks</h3>
+        <p>Spoken reminders with photos of the patient's own strips. Hold a strip to the camera:
+          <b>matches saved record</b>, <b>does not match</b>, <b>expiry warning</b> or <b>not sure</b>.</p></div>
+      <div class="card"><div class="num">4</div><h3>Back to the doctor</h3>
+        <p>The patient or caregiver records doses. At follow-up an adherence QR shows the doctor which doses were
+          <b>recorded</b> as taken or missed — not a claim that tablets were swallowed.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WALKTHROUGH ================= -->
+<section class="section alt" id="walkthrough">
+  <div class="container">
+    <div class="sim-head">
+      <div>
+        <span class="eyebrow">Interactive walkthrough</span>
+        <h2>See how it works — doctor phone and patient phone</h2>
+        <p class="lead" style="margin:0">Click through each step. All names and readings are <b>synthetic demo data</b>.
+          This web simulation shows how the Android apps work.</p>
+      </div>
+      <div>
+        <div class="small" style="margin-bottom:6px;font-weight:700">Patient language</div>
+        <div class="lang-switch" role="group" aria-label="Patient language">
+          <button data-lang="te" class="on">తెలుగు</button>
+          <button data-lang="hi">हिन्दी</button>
+          <button data-lang="en">English</button>
+        </div>
+      </div>
+    </div>
+
+    <nav class="stepper" id="stepper" aria-label="Walkthrough steps"></nav>
+
+    <div class="sim">
+      <div class="phone-col">
+        <h4>👩‍⚕️ Doctor phone<small>Clinic app · verified doctor</small></h4>
+        <div class="phone" id="phoneDoc"><div class="notch"></div><div class="screen" id="screenDoc"></div></div>
+      </div>
+      <div class="phone-col">
+        <h4>👵 Patient phone<small>Patient app · ₹10–15k Android</small></h4>
+        <div class="phone" id="phonePat"><div class="notch"></div><div class="screen" id="screenPat"></div></div>
+      </div>
+      <aside class="narr" aria-live="polite">
+        <span class="who-tag" id="narrWho"></span>
+        <h3 id="narrTitle"></h3>
+        <div id="narrBody"></div>
+        <div class="safety" id="narrSafety"></div>
+        <div class="navbtns">
+          <button class="btn outline small" id="prevBtn">← Back</button>
+          <button class="btn primary small" id="nextBtn">Next step →</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ROLES ================= -->
+<section class="section" id="roles">
+  <div class="container">
+    <span class="eyebrow">Who uses it and how</span>
+    <h2>Every role has a clear job — and clear limits</h2>
+    <p class="lead">Access is role-based. Prescribing is only for verified registered medical practitioners.
+      Roles marked <b>Phase 2</b> or <b>Roadmap</b> are planned extensions.</p>
+
+    <div class="tabs" role="tablist" id="roleTabs">
+      <button role="tab" data-role="doctor" class="on">Doctor (verified RMP)</button>
+      <button role="tab" data-role="staff">Clinic staff</button>
+      <button role="tab" data-role="patient">Patient</button>
+      <button role="tab" data-role="caregiver">Caregiver / family</button>
+      <button role="tab" data-role="pharmacist">Pharmacist <span class="ph">Phase 2</span></button>
+      <button role="tab" data-role="verifier">Verification admin</button>
+      <button role="tab" data-role="sponsor">Sponsor / NGO <span class="ph">Roadmap</span></button>
+    </div>
+
+    <div class="role-panel on" data-panel="doctor">
+      <div class="card">
+        <h3>Doctor — registered medical practitioner</h3>
+        <ol>
+          <li>Signs up with name, medical council, registration number and year; status is <b>pending</b> until verified.</li>
+          <li>After verification, a signing key is created inside the phone's secure hardware (Android Keystore).</li>
+          <li>Registers patients (with consent), records visits, enters vitals and diagnosis <b>personally</b>.</li>
+          <li>Builds the prescription in structured fields, by tapping or dictation — then <b>confirms every field</b>.</li>
+          <li>Signs → encrypted QR is shown → patient's phone scans it.</li>
+          <li>At follow-up, scans the patient's adherence QR and reviews recorded doses; can issue a new version that supersedes the old one.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>Can / cannot</h3>
+        <ul class="check"><li>Create and sign prescriptions (only when verified)</li><li>View records of their own clinic's patients</li><li>Revoke or supersede a prescription</li></ul>
+        <ul class="cross" style="margin-top:10px"><li>Prescribe while verification is pending or expired</li><li>See patients of other clinics without consent</li><li>Let AI fill symptoms, vitals, diagnosis or medicines</li></ul>
+      </div>
+    </div>
+
+    <div class="role-panel" data-panel="staff">
+      <div class="card">
+        <h3>Clinic staff / assistant</h3>
+        <ol>
+          <li>Logs in on the clinic phone with their own PIN — every action is logged under their name.</li>
+          <li>Registers the patient and records consent.</li>
+          <li>Can enter measured vitals (BP, pulse, temperature) for the doctor to review.</li>
+          <li>Helps the family install the patient app and scan the QR.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>Can / cannot</h3>
+        <ul class="check"><li>Register patients, record consent</li><li>Enter measured vitals</li></ul>
+        <ul class="cross" style="margin-top:10px"><li>Create, edit or sign prescriptions</li><li>Record a diagnosis</li></ul>
+      </div>
+    </div>
+
+    <div class="role-panel" data-panel="patient">
+      <div class="card">
+        <h3>Patient — designed for people who cannot read</h3>
+        <ol>
+          <li>Family scans the doctor's QR once. The schedule appears with the doctor's verified name.</li>
+          <li>Family photographs each strip once (at the pharmacy or at home) so the reminder shows the real pack.</li>
+          <li>At dose time the phone <b>speaks</b> in Telugu, Hindi or English and shows big photos with ☀️ / 🌙 icons.</li>
+          <li>Holds a strip to the camera → hears <i>matches / does not match / expiry warning / not sure</i>.</li>
+          <li>Taps one big button: “I took it” or “Not now”.</li>
+          <li>At follow-up, shows the adherence QR to the doctor.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>Built for budget phones and low literacy</h3>
+        <ul class="check"><li>Voice first, icons and photos instead of text</li><li>Large buttons, high contrast, simple Telugu</li><li>Works fully offline; no account needed</li><li>Data stays encrypted on the phone</li></ul>
+        <ul class="cross" style="margin-top:10px"><li>No diagnosis, no medicine suggestions</li><li>Never says “safe to take” or “take a double dose”</li></ul>
+      </div>
+    </div>
+
+    <div class="role-panel" data-panel="caregiver">
+      <div class="card">
+        <h3>Caregiver / family member</h3>
+        <ol>
+          <li>Helps with setup: scans the QR and photographs strips.</li>
+          <li>With the patient's consent, receives an alert when a dose is not recorded (Phase 2 for remote alerts; same-phone family mode in MVP).</li>
+          <li>Can record a dose on the patient's behalf — marked “recorded by caregiver”.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>Can / cannot</h3>
+        <ul class="check"><li>See the schedule and dose log the patient shares</li><li>Revocable access — the patient decides</li></ul>
+        <ul class="cross" style="margin-top:10px"><li>Change the doctor's prescription</li><li>See clinic records</li></ul>
+      </div>
+    </div>
+
+    <div class="role-panel" data-panel="pharmacist">
+      <div class="card">
+        <h3>Pharmacist <span class="s-tag t-warn">Phase 2</span></h3>
+        <ol>
+          <li>Scans the patient's prescription QR (read-only) to see what was prescribed.</li>
+          <li>Helps photograph the exact strips dispensed, so camera checks match the real packs.</li>
+          <li>Answers “not sure” and “expiry warning” cases the app sends to a human.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>Can / cannot</h3>
+        <ul class="check"><li>Read the prescription the patient shows</li><li>Help bind strip photos</li></ul>
+        <ul class="cross" style="margin-top:10px"><li>Edit the prescription</li><li>Receive referral fees or patient data for marketing</li></ul>
+      </div>
+    </div>
+
+    <div class="role-panel" data-panel="verifier">
+      <div class="card">
+        <h3>Verification admin</h3>
+        <ol>
+          <li>Checks each doctor's registration number against the official medical council register (NMC Indian Medical Register / state council).</li>
+          <li>Records the evidence and date; approves or rejects. Phase 2: link the ABDM Healthcare Professionals Registry ID.</li>
+          <li>Re-verifies every year; suspends signing immediately on a valid complaint (key revoked).</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>Can / cannot</h3>
+        <ul class="check"><li>Approve, reject, suspend doctors</li><li>See the audit log</li></ul>
+        <ul class="cross" style="margin-top:10px"><li>See patient records</li></ul>
+      </div>
+    </div>
+
+    <div class="role-panel" data-panel="sponsor">
+      <div class="card">
+        <h3>Sponsor / NGO <span class="s-tag t-grey">Roadmap</span></h3>
+        <ol>
+          <li>Funds consultation vouchers (for example from CSR health budgets) through a transparent ledger.</li>
+          <li>Partner NGOs decide eligibility — the app does not judge poverty.</li>
+          <li>Sees only aggregate, anonymised counts: issued, redeemed, paid, expired.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>Can / cannot</h3>
+        <ul class="check"><li>See aggregate impact numbers</li></ul>
+        <ul class="cross" style="margin-top:10px"><li>See any individual patient's data</li><li>Use data for advertising</li></ul>
+      </div>
+    </div>
+
+    <h3 style="margin-top:40px">Permission matrix (prototype)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Action</th><th>Verified doctor</th><th>Pending doctor</th><th>Clinic staff</th><th>Patient</th><th>Caregiver</th><th>Verifier</th></tr></thead>
+        <tbody>
+          <tr><td>Register patient / record consent</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td>—</td><td>—</td><td class="no">✕</td></tr>
+          <tr><td>Enter vitals</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td>—</td><td>—</td><td class="no">✕</td></tr>
+          <tr><td>Diagnosis &amp; prescription</td><td class="yes">✓</td><td class="no">✕</td><td class="no">✕</td><td class="no">✕</td><td class="no">✕</td><td class="no">✕</td></tr>
+          <tr><td>Sign &amp; issue QR</td><td class="yes">✓</td><td class="no">✕</td><td class="no">✕</td><td class="no">✕</td><td class="no">✕</td><td class="no">✕</td></tr>
+          <tr><td>Import prescription, hear reminders, strip check</td><td>—</td><td>—</td><td>—</td><td class="yes">✓</td><td class="yes">✓ (consent)</td><td class="no">✕</td></tr>
+          <tr><td>Record dose taken / missed</td><td>—</td><td>—</td><td>—</td><td class="yes">✓</td><td class="yes">✓ (marked)</td><td class="no">✕</td></tr>
+          <tr><td>Approve / suspend doctors</td><td class="no">✕</td><td class="no">✕</td><td class="no">✕</td><td class="no">✕</td><td class="no">✕</td><td class="yes">✓</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VERIFICATION FLOW ================= -->
+<section class="section alt" id="verification">
+  <div class="container">
+    <span class="eyebrow">Trust</span>
+    <h2>How a doctor becomes able to sign</h2>
+    <div class="flow" style="margin-top:24px">
+      <div class="fstep"><h4>Sign up</h4><p>Name, council, registration number &amp; year, ID document. Status: pending.</p></div>
+      <div class="fstep"><h4>Check register</h4><p>Admin checks the official medical council register; evidence and date recorded.</p></div>
+      <div class="fstep"><h4>Create key</h4><p>Signing key generated inside Android Keystore; it never leaves the phone.</p></div>
+      <div class="fstep"><h4>Register key</h4><p>Public key added to the trusted-doctor list that patient apps use to verify offline.</p></div>
+      <div class="fstep"><h4>Re-verify yearly</h4><p>Suspension or a lost phone revokes the key; old QRs from that key stop verifying after the list updates.</p></div>
+    </div>
+    <p class="small" style="margin-top:14px">Overseas health professionals can contribute <b>educational</b> content only (roadmap). Clinical care in India requires valid Indian registration.</p>
+  </div>
+</section>
+
+<!-- ================= SAFETY ================= -->
+<section class="section" id="safety">
+  <div class="container">
+    <span class="eyebrow">Safety by design</span>
+    <h2>AI helps read and speak. It never decides.</h2>
+    <div class="grid g2" style="margin-top:24px">
+      <div class="card">
+        <h3>AI never…</h3>
+        <ul class="cross">
+          <li>invents symptoms, vital signs, diagnoses or prescriptions</li>
+          <li>prescribes, changes a dose, or advises a double dose</li>
+          <li>says a medicine is “safe to take”</li>
+          <li>treats a camera/OCR reading as guaranteed medicine identification</li>
+          <li>suggests alternative medicines</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Only four answers from the camera check</h3>
+        <div class="grid" style="gap:10px">
+          <div class="verdict ok"><span class="big">✓ Matches saved record</span><span class="spoken">“This packaging matches your saved morning medicine record. Your doctor-confirmed schedule says one tablet after breakfast.”</span></div>
+          <div class="verdict bad"><span class="big">✕ Does not match</span><span class="spoken">“This does not match your saved record. Please ask your pharmacist before taking it.”</span></div>
+          <div class="verdict warn"><span class="big">⚠ Expiry warning</span></div>
+          <div class="verdict unsure"><span class="big">? Not sure</span><span class="spoken">Default whenever any check is uncertain.</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid g3" style="margin-top:22px">
+      <div class="card"><h3>Matching rule</h3><p>“Matches” only if <b>medicine name + strength</b> (and manufacturer when readable) agree with the saved record, the time is inside that dose window, and the photo resembles the saved strip. Anything else → does not match or not sure.</p></div>
+      <div class="card"><h3>Encrypted <i>and</i> signed</h3><p>A signature proves who issued the prescription and that it was not changed — it does not hide it. So the QR payload is <b>encrypted</b> for privacy and <b>signed</b> for authenticity, with ID, timestamp and version.</p></div>
+      <div class="card"><h3>No replay, no overwrite</h3><p>Each prescription has a version. A newer one supersedes the older one; scanning an old or revoked QR is rejected. Edits create new versions — nothing is silently overwritten.</p></div>
+      <div class="card"><h3>Recorded, not proven</h3><p>Adherence is what the patient or caregiver <b>recorded</b>. The app never claims a tablet was swallowed.</p></div>
+      <div class="card"><h3>Privacy</h3><p>Data stays encrypted on the phones. Minimal fields, role-based access, audit log, consent that can be withdrawn. No ads, no sale of data — ever.</p></div>
+      <div class="card"><h3>Honest about law</h3><p>Designed with India's DPDP Act &amp; Rules and the Telemedicine Practice Guidelines in mind. We do not claim legal compliance before a professional legal review.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PHONE CENTRAL ================= -->
+<section class="section dark" id="phone">
+  <div class="container">
+    <span class="eyebrow">Why the phone is central</span>
+    <h2>Two phones. No servers. No internet.</h2>
+    <div class="grid g4" style="margin-top:24px">
+      <div class="card"><h3>📷 Camera</h3><p>Medicine strips, expiry dates, QR handoff, adherence QR.</p></div>
+      <div class="card"><h3>🧠 On-device AI</h3><p>Text recognition and barcode/QR reading run on the phone, offline.</p></div>
+      <div class="card"><h3>🔐 Secure hardware</h3><p>Doctor keys in Android Keystore; encrypted local database.</p></div>
+      <div class="card"><h3>🔊 Voice</h3><p>Text-to-speech in Telugu, Hindi, English; dictation drafts for doctors.</p></div>
+    </div>
+    <p class="lead" style="margin-top:24px">We will measure speed, memory, battery and temperature on a <b>₹10–15k phone</b> and on the <b>iQOO 16</b> — and report misses as well as hits.</p>
+  </div>
+</section>
+
+<!-- ================= ARCHITECTURE ================= -->
+<section class="section" id="architecture">
+  <div class="container">
+    <span class="eyebrow">Architecture</span>
+    <h2>Offline-first, on-device, deterministic where it matters</h2>
+    <div class="arch" style="margin-top:24px">
+      <div class="lane doc">
+        <h3>Clinic app <span class="s-tag t-ok">MVP</span></h3>
+        <div class="chips">
+          <span class="chip">Patient &amp; visit records</span><span class="chip">Structured Rx builder</span><span class="chip">Dictation → draft</span>
+          <span class="chip">Field-by-field confirm</span><span class="chip">Encrypt + Ed25519 sign</span><span class="chip">QR generate</span>
+          <span class="chip">Adherence QR reader</span><span class="chip">Room + SQLCipher</span><span class="chip">Keystore</span><span class="chip">Audit log</span>
+        </div>
+      </div>
+      <div class="lane pat">
+        <h3>Patient app <span class="s-tag t-ok">MVP</span></h3>
+        <div class="chips">
+          <span class="chip">QR import + verify</span><span class="chip">Version / replay check</span><span class="chip">Voice schedule (TTS)</span>
+          <span class="chip">Reminders (AlarmManager)</span><span class="chip">Strip photo binding</span><span class="chip">ML Kit OCR + barcode</span>
+          <span class="chip">Multi-field match rules</span><span class="chip">Dose log</span><span class="chip">Adherence QR</span><span class="chip">Encrypted storage</span>
+        </div>
+      </div>
+      <div class="lane cloud">
+        <h3>Backend <span class="s-tag t-grey">Phase 2</span></h3>
+        <div class="chips">
+          <span class="chip">FastAPI</span><span class="chip">PostgreSQL</span><span class="chip">Opt-in sync (outbox, idempotency)</span>
+          <span class="chip">Doctor verification workflow</span><span class="chip">Trusted-key list &amp; revocation</span><span class="chip">Consent records</span>
+          <span class="chip">Audit</span><span class="chip">India-hosted</span>
+        </div>
+      </div>
+    </div>
+    <p class="arch-link">Clinic app ⇄ <b>encrypted, signed QR</b> ⇄ Patient app &nbsp;·&nbsp; backend is optional and comes later</p>
+
+    <div class="grid g2" style="margin-top:28px">
+      <div>
+        <h3>Prescription QR payload (illustrative)</h3>
+<pre class="code">{
+  "rx_id": "RX-2026-000123",
+  "version": 1,
+  "supersedes": null,
+  "issued_at": "2026-12-18T10:42:00+05:30",
+  "doctor": { "id": "DOC-0007", "key_id": "k-2026-01" },
+  "patient_ref": "P-000045",
+  "items": [
+    { "drug": "Amlodipine", "strength": "5 mg", "form": "tablet",
+      "slots": { "morning": 1, "afternoon": 0, "night": 0 },
+      "food": "after", "days": 30, "confirmed": true }
+  ],
+  "enc": "AES-256-GCM (payload)", "sig": "Ed25519 (header + ciphertext)"
+}</pre>
+        <p class="small">Synthetic example. Keys are held in Android Keystore.</p>
+      </div>
+      <div>
+        <h3>Core data model</h3>
+<pre class="code">doctor(id, council, reg_no, verification_state, key_id)
+patient(id, clinic_id, name, sex, birth_year, consent_id)
+visit(id, patient_id, doctor_id, at, vitals…, diagnosis_text,
+      version, signed_hash)
+prescription(id, visit_id, version, supersedes, issued_at, sig)
+rx_item(id, prescription_id, drug, strength, slots, food,
+        days, instructions, confirmed_by_doctor)
+-- patient phone
+schedule_item(id, rx_item_ref, strip_photo, strip_text, expiry)
+dose_event(id, schedule_item_id, due_at, status, recorded_by)
+consent(id, patient_id, grantee, scope, granted_at, revoked_at)
+audit_log(id, actor, action, entity, at)   -- append-only</pre>
+      </div>
+    </div>
+
+    <h3 style="margin-top:30px">Tech stack</h3>
+    <div class="chips" style="margin-top:8px">
+      <span class="chip">Kotlin</span><span class="chip">Jetpack Compose</span><span class="chip">CameraX</span><span class="chip">Google ML Kit (text, barcode)</span>
+      <span class="chip">Android TextToSpeech</span><span class="chip">Android SpeechRecognizer</span><span class="chip">Room + SQLCipher</span><span class="chip">Android Keystore</span>
+      <span class="chip">Tink (AEAD, Ed25519)</span><span class="chip">ZXing (QR)</span><span class="chip">WorkManager / AlarmManager</span><span class="chip">FastAPI + PostgreSQL (Phase 2)</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= IMPACT & BUSINESS ================= -->
+<section class="section alt" id="impact">
+  <div class="container">
+    <div class="grid g2">
+      <div>
+        <span class="eyebrow">Impact — how we will measure it</span>
+        <h2>Numbers we will report</h2>
+        <ul class="check">
+          <li>Packaging-match accuracy (name, strength, expiry) on 50 real strips</li>
+          <li><b>False “matches” on 20 deliberately mismatched strip/time pairs — target zero</b></li>
+          <li>Doctor time to issue a confirmed prescription vs. handwriting</li>
+          <li>Steps for a non-reader to check a medicine (consenting volunteers)</li>
+          <li>Speed, memory, battery, temperature on a budget phone and the iQOO 16</li>
+        </ul>
+      </div>
+      <div>
+        <span class="eyebrow">Sustainability — hypotheses to test</span>
+        <h2>Free for patients. Always.</h2>
+        <ul class="check">
+          <li><b>Patient app:</b> free, no ads, no data sales</li>
+          <li><b>Clinic app:</b> free basic tier; paid multi-device, sync and reports</li>
+          <li><b>Hospitals:</b> discharge-medicine follow-up programmes</li>
+          <li><b>Sponsored care (roadmap):</b> CSR health budgets and NGOs fund consultation vouchers through a transparent, audited ledger — sponsors see aggregates only</li>
+          <li><b>Team edge:</b> healthcare call-centre experience for follow-up services</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DECK ================= -->
+<section class="section alt" id="deck">
+  <div class="container deck-box">
+    <div>
+      <iframe class="deck-frame" src="presentation/deck.html" title="DawaVaani idea deck"></iframe>
+    </div>
+    <div>
+      <span class="eyebrow">Idea deck</span>
+      <h2>The full pitch</h2>
+      <p>15 slides: problem, the loop, doctor and patient flows, roles, verification, safety, architecture, impact and business model.</p>
+      <p style="display:flex;flex-wrap:wrap;gap:10px">
+        <a class="btn primary" href="presentation/DawaVaani-Idea-Deck.pdf" target="_blank" rel="noopener">Open PDF ↗</a>
+        <a class="btn outline" href="presentation/DawaVaani-Idea-Deck.pptx">Download PPTX</a>
+      </p>
+      <p class="small">Docs: <a href="docs/how-it-works.md">How it works</a> · <a href="docs/roles-and-permissions.md">Roles</a> · <a href="docs/safety-and-privacy.md">Safety &amp; privacy</a> · <a href="docs/architecture.md">Architecture</a></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <div class="container">
+    <div class="cols">
+      <div>
+        <h4>DawaVaani</h4>
+        <p>From the doctor's word to the patient's voice.<br>HealthTech.</p>
+        <p>Team: <b>DawaVaani Team</b><br><a href="https://github.com/arunkumarkanjarla/dawavaani.git" target="_blank" rel="noopener">github.com/arunkumarkanjarla/dawavaani</a></p>
+      </div>
+      <div>
+        <h4>Project</h4>
+        <ul>
+          <li><a href="#walkthrough">Interactive walkthrough</a></li>
+          <li><a href="presentation/DawaVaani-Idea-Deck.pdf">Idea deck (PDF)</a></li>
+          <li><a href="docs/how-it-works.md">How it works</a></li>
+          <li><a href="README.md">README</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>References</h4>
+        <ul>
+          <li><a href="https://www.mohfw.gov.in/pdf/Telemedicine.pdf" target="_blank" rel="noopener">Telemedicine Practice Guidelines (2020)</a></li>
+          <li><a href="https://www.meity.gov.in/data-protection-framework" target="_blank" rel="noopener">DPDP Act 2023 &amp; Rules 2025</a></li>
+          <li><a href="https://developers.google.com/ml-kit/vision/text-recognition/v2" target="_blank" rel="noopener">Google ML Kit text recognition</a></li>
+          <li><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8173298/" target="_blank" rel="noopener">Polypharmacy in older adults in India</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="disclaimer">All patients, doctors and readings shown are synthetic. DawaVaani is not a medical device and does not give medical advice.
+      Telugu and Hindi phrases will be reviewed by native speakers before user testing.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
