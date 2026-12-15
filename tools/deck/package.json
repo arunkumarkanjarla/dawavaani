@@ -1,0 +1,12 @@
+{
+  "name": "dawavaani-deck",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Generates the DawaVaani idea deck (PPTX + web slides) from one slide description.",
+  "scripts": {
+    "build": "node build-deck.js ../../presentation"
+  },
+  "dependencies": {
+    "pptxgenjs": "^3.12.0"
+  }
+}
